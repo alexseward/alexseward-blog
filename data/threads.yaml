@@ -1,0 +1,20 @@
+# The order here is the reading order. The first essay supplies the illustration.
+- title: Making things
+  question: What do you get out of a hobby if you never show anyone the result?
+  essays:
+    - the-last-summer
+    - skateboarding-and-personal-growth
+    - tiny-tools-with-codex
+    - still-tinkering
+- title: Playing to the crowd
+  question: Who are we performing for when everyone has a camera?
+  essays:
+    - go-for-the-culture
+    - clip-farming-the-real-world
+    - the-social-network-without-society
+- title: Thinking with tools
+  question: How much of your thinking would you hand over to a machine?
+  essays:
+    - augmented-intelligence
+    - a-collective-second-brain
+    - building-your-second-brain

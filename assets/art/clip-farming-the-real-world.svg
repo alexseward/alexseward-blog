@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#15364b"/></pattern>
+<pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V6" stroke="#15364b" stroke-width="2"/></pattern>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#15364b" stroke-opacity=".22" fill="none"/></pattern>
+</defs>
+<path fill="#b5d0d1" d="M0 0H560V350H0z"/>
+
+<defs>
+<pattern id="windows" width="14" height="17" patternUnits="userSpaceOnUse"><path d="M3 3H9V12H3Z" fill="#faf1da"/></pattern>
+<path id="city" d="M0 320V182H47V140H85V202H103V114H144V144H171V98H190V62H199V98H214V199H241V163H256V127H284V108H310V209H332V86H347V64H367V86H388V141H408V176H423V102H460V210H490V143H535V167H560V320Z"/>
+<clipPath id="crop"><rect x="134" y="64" width="292" height="222" rx="3"/></clipPath>
+<g id="frame"><path d="M0 35V0H35" fill="none" stroke="#faf1da" stroke-width="6"/></g>
+</defs>
+<path d="M0 0H560V350H0Z" fill="url(#grid)"/>
+<circle cx="290" cy="174" r="152" fill="#e84b24"/>
+<use href="#city" fill="url(#dots)"/>
+<path fill="url(#lines)" d="M0 250H560V350H0Z"/>
+<g clip-path="url(#crop)">
+<path fill="#faf1da" d="M134 64H426V286H134Z"/>
+<circle cx="290" cy="174" r="143" fill="#e84b24"/>
+<use href="#city" fill="#15364b"/>
+<use href="#city" fill="url(#windows)" opacity=".72"/>
+<path d="M97 290Q114 242 156 263Q169 221 207 253Q221 208 264 243Q289 220 308 255Q337 206 369 247Q420 224 444 286Z" fill="#15364b"/>
+<path d="M230 256l-24 -60 -19 -18m44 60 8 -43 15 -15m120 87 -5 -53 12 -30m-17 63 -15 -35 -4 -24" fill="none" stroke="#15364b" stroke-linecap="round" stroke-width="11"/>
+<circle cx="276" cy="174" r="64" fill="#faf1da"/>
+<circle cx="276" cy="174" r="56" fill="#15364b"/>
+<path d="M260 144L307 174L260 204Z" fill="#faf1da"/>
+</g>
+<rect x="123" y="53" width="314" height="244" fill="none" stroke="#15364b" stroke-width="22" rx="12"/>
+<g transform="translate(154 84)"><use href="#frame"/></g>
+<g transform="translate(406 84) rotate(90)"><use href="#frame"/></g>
+<g transform="translate(406 266) rotate(180)"><use href="#frame"/></g>
+<g transform="translate(154 266) rotate(-90)"><use href="#frame"/></g>
+<circle cx="384" cy="106" r="10" fill="#e84b24" stroke="#faf1da" stroke-width="4"/>
+<path d="M0 42H560M0 308H560M112 0V350M448 0V350" stroke="#15364b" stroke-dasharray="4 4"/>
+<path d="M25 24v20M35 34H15M527 320v20M537 330h-20" stroke-width="2" stroke="#15364b"/>
+
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 16V0H16" fill="none" stroke="#16374e" opacity=".2"/>
+    </pattern>
+    <path id="loop" d="M280 175C219 104 198 83 154 83a92 92 0 1 0 0 184c44 0 65-21 126-92s82-92 126-92a92 92 0 1 1 0 184c-44 0-65-21-126-92Z"/>
+  </defs>
+  <rect width="560" height="350" fill="#f0d8ac"/>
+  <rect width="560" height="350" fill="url(#grid)"/>
+  <g transform="rotate(-12 280 175)" fill="none">
+    <use href="#loop" stroke="#16374e" stroke-width="58"/>
+    <use href="#loop" stroke="#faf1da" stroke-width="36"/>
+    <use href="#loop" stroke="#e84b24" stroke-width="24"/>
+    <path d="M246 215L314 135" stroke="#16374e" stroke-width="57"/>
+    <path d="M246 215L314 135" stroke="#faf1da" stroke-width="36"/>
+    <path d="M246 215L314 135" stroke="#e84b24" stroke-width="24"/>
+  </g>
+</svg>

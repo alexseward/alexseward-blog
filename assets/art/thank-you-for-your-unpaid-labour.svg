@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#15364b"/></pattern>
+<pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0V6" stroke="#15364b" stroke-width="2"/></pattern>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#15364b" stroke-opacity=".22" fill="none"/></pattern>
+</defs>
+<path fill="#e9cd8c" d="M0 0H560V350H0z"/>
+
+<defs>
+<g id="lamp"><circle r="36" fill="#3f7181" stroke="#faf1da" stroke-width="1.5"/><circle r="30" fill="currentColor"/><circle r="30" fill="url(#dots)" opacity=".55"/><path d="M-22 -12Q-15 -25 0 -25" fill="none" stroke="#faf1da" stroke-width="3"/></g>
+<g id="check"><circle r="15" fill="#3f7181" stroke="#faf1da" stroke-width="3"/><path d="M-7 0l5 6 10-12" fill="none" stroke="#faf1da" stroke-width="4"/></g>
+</defs>
+<path d="M0 0H560V350H0Z" fill="url(#grid)"/>
+<path d="M0 285L560 199V350H0Z" fill="url(#lines)"/>
+<circle cx="337" cy="182" r="149" fill="#faf1da"/>
+<g transform="translate(248 166) rotate(-13)">
+<path fill="url(#dots)" d="M-58 -108H78V132H36V256H-8V132H-58Z"/>
+<path fill="#15364b" d="M-15 110H15V250H-15Z"/>
+<path fill="#3f7181" d="M-9 110H-4V250H-9Z"/>
+<rect x="-63" y="-132" width="126" height="264" rx="18" fill="#15364b"/>
+<rect x="-57" y="-126" width="114" height="252" rx="14" fill="none" stroke="#e9cd8c" stroke-width="2"/>
+<g fill="#15364b"><path id="fins" d="M53 -113H89Q89 -66 53 -48M-53 -113H-89Q-89 -66 -53 -48"/><use href="#fins" y="80"/><use href="#fins" y="160"/></g>
+<use href="#lamp" y="-80" color="#e84b24"/>
+<use href="#lamp" color="#e9cd8c"/>
+<use href="#lamp" y="80" color="#85b9a3"/>
+</g>
+<g fill="none" stroke="#faf1da" stroke-width="5"><path d="M0 110H560M0 240H560M183 0V350M359 0V350"/></g>
+<g fill="none" stroke="#3f7181" stroke-width="4"><path d="M2 2H181V108H2ZM185 2H357V108H185ZM185 112H357V238H185Z"/></g>
+<use href="#check" x="31" y="31"/><use href="#check" x="215" y="31"/><use href="#check" x="215" y="142"/>
+<g transform="translate(324 209) rotate(-11)">
+<path id="pointer" d="M0 0V93L23 76L40 112L61 102L44 67L73 63Z" stroke="#15364b" stroke-width="6" fill="#faf1da"/>
+<path d="M-21 -8L-40 -16M-12 -21L-19 -41M5 -25L9 -45M19 -13L35 -29" stroke-width="5" stroke="#e84b24"/>
+</g>
+<g stroke="#15364b" stroke-width="2"><path d="M500 54H520M510 44V64M46 177H66M56 167V187"/></g>
+
+</svg>

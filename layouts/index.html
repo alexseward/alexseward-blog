@@ -1,57 +1,89 @@
 {{ define "main" }}
-{{ $posts := where site.RegularPages "Section" "posts" }}
-{{ $orderedPosts := $posts.ByDate.Reverse }}
-{{ $recentPosts := after 1 (first 5 $orderedPosts) }}
-{{ $sections := slice
-  (dict "title" "Technology" "tag" "technology" "description" "AI, systems, data, and the ways tools reshape thought.")
-  (dict "title" "Music" "tag" "music" "description" "Scenes, platforms, memory, listening, and the crowd.")
-  (dict "title" "Culture" "tag" "culture" "description" "Media, attention, behaviour, and the stories people live inside.")
-  (dict "title" "Sport" "tag" "sport" "description" "Football, skateboarding, participation, and perseverance.")
-}}
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ $archive := site.GetPage "/posts" }}
+<div class="journal">
+  <div class="journal-byline print-label">
+    <span>Essays by <a href="{{ "about/" | relURL }}">{{ site.Params.author }}</a> · Bristol, UK</span>
+    {{ range last 1 $posts }}<span>Writing since {{ .Date.Format "2006" }}</span>{{ end }}
+  </div>
 
-<div class="home-shell">
-  <section class="home-intro" aria-labelledby="home-title">
-    <div class="home-intro__copy">
-      <h1 id="home-title">{{ site.Params.home.headline }}</h1>
-      <p>{{ site.Params.home.intro }}</p>
-      {{ with site.Params.home.note }}<p>{{ . }}</p>{{ end }}
-    </div>
-    <img class="home-intro__visual" src="{{ "images/infinity.png" | relURL }}" alt="" width="1024" height="1024" fetchpriority="high">
-  </section>
-
-  {{ range first 1 $orderedPosts }}
-  <section class="latest-essay" aria-labelledby="latest-label">
-    <p class="eyebrow" id="latest-label">Latest essay</p>
-    {{ partial "post-card.html" (dict "page" . "featured" true) }}
-    <div class="signature-rule" aria-hidden="true"><span>∞</span></div>
-  </section>
+  {{ range first 1 $posts }}
+    <article class="lead-essay">
+      <div class="lead-essay__copy">
+        <p class="print-label">Latest essay{{ with .Params.sectionLabel }} &nbsp; / &nbsp; {{ . }}{{ end }}</p>
+        <h1{{ if gt (len .Title) 28 }} class="long-title"{{ end }}>
+          {{ $words := split .Title " " }}
+          <a href="{{ .RelPermalink }}">{{ if gt (len $words) 1 }}{{ delimit (first (sub (len $words) 1) $words) " " }} <em>{{ index (last 1 $words) 0 }}</em>{{ else }}{{ .Title }}{{ end }}</a>
+        </h1>
+        <p class="lead-essay__summary">{{ .Params.summary | default (.Summary | plainify | truncate 180) }}</p>
+        <div class="lead-essay__meta print-label">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+        <span class="read-essay print-label" aria-hidden="true">Read the essay <span>→</span></span>
+      </div>
+      {{ partial "cover.html" (dict "page" . "priority" true) }}
+    </article>
   {{ end }}
 
-  {{ with $recentPosts }}
-  <section class="recent-essays" aria-labelledby="recent-label">
-    <h2 class="eyebrow" id="recent-label">Recent essays</h2>
-    <div class="notes-list">
-      {{ range . }}
-      <a href="{{ .RelPermalink }}">
-        <span>{{ .Title }}</span>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-      </a>
+  <section aria-labelledby="threads">
+    <div class="journal-heading">
+      <h2 id="threads">Follow a thread</h2>
+      <a href="{{ $archive.RelPermalink }}">All {{ len $posts }} essays <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="threads">
+      {{ range hugo.Data.threads }}
+        {{ $essays := slice }}
+        {{ range .essays }}
+          {{ with site.GetPage (printf "/posts/%s" .) }}
+            {{ $essays = $essays | append . }}
+          {{ else }}
+            {{ warnf "Unknown essay in homepage thread: %s" . }}
+          {{ end }}
+        {{ end }}
+        {{ if $essays }}
+          <section class="thread">
+            {{ partial "cover.html" (dict "page" (index $essays 0)) }}
+            <div class="thread__intro">
+              <h3>{{ .title }}</h3>
+              <p>{{ .question }}</p>
+            </div>
+            <ol>
+              {{ range $essays }}
+                <li><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006" }}">{{ .Date.Format "2006" }}</time><span>{{ .Title }}</span></a></li>
+              {{ end }}
+            </ol>
+          </section>
+        {{ end }}
       {{ end }}
     </div>
-    <a class="text-link" href="{{ "posts/" | relURL }}">All essays <span aria-hidden="true">→</span></a>
   </section>
-  {{ end }}
 
-  <section class="home-topics" aria-labelledby="topics-label">
-    <h2 class="eyebrow" id="topics-label">Explore by topic</h2>
-    <div class="topic-strip">
-      {{ range $sections }}
-      <a href="{{ printf "/tags/%s/" .tag | relURL }}">
-        <span>{{ .title }}</span>
-        <p>{{ .description }}</p>
-      </a>
-      {{ end }}
-    </div>
-  </section>
+  {{ with after 1 (first 5 $posts) }}
+    <section aria-labelledby="recent">
+      <div class="journal-heading">
+        <h2 id="recent">Recent essays</h2>
+        <a href="{{ $archive.RelPermalink }}">Search the archive <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="recent-essays">
+        {{ range . }}
+          <a href="{{ .RelPermalink }}">
+            {{ partial "cover.html" (dict "page" .) }}
+            <div>
+              <div class="print-label"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> · {{ .ReadingTime }} min read</div>
+              <h3>{{ .Title }}</h3>
+            </div>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  <nav class="journal-topics" aria-label="Explore by topic">
+    <span class="print-label">Topics</span>
+    {{ range slice "Technology" "Music" "Culture" "Sport" }}
+      <a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . }}</a>
+    {{ end }}
+    <a href="{{ "tags/" | relURL }}">All topics <span aria-hidden="true">→</span></a>
+  </nav>
 </div>
 {{ end }}

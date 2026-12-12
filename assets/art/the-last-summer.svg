@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350">
+<defs>
+<pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.35" fill="#15364b"/></pattern>
+<g id="mic"><rect x="-18" y="-64" width="36" height="84" rx="10" fill="#faf1da" stroke="#15364b" stroke-width="5"/><rect x="-16" y="-64" width="33" height="49" rx="8" fill="url(#tone)"/><path d="M-19 -12H19M-19 0H19" stroke="#15364b" stroke-width="6"/></g>
+</defs>
+<path fill="#eed695" d="M0 0h560v350H0z"/>
+<circle cx="396" cy="137" r="99" fill="#e84b24"/>
+<path d="M0 168H560V350H0Z" fill="#faf1da"/>
+<path d="M303 168H491L483 178H438L487 185H306L351 181H291ZM321 191H465L418 195L448 201H343ZM361 208H436L394 218Z" fill="#e84b24"/>
+<path d="M0 164Q126 96 262 178L0 184ZM457 165Q510 138 560 145V178H439Z" fill="#15364b"/>
+<path d="M0 244Q83 204 227 231T560 215V350H0Z" fill="#33647b"/>
+<path d="M0 214Q179 250 287 270T560 246V350H0Z" fill="url(#tone)"/>
+<path d="M0 243Q124 213 332 305T560 276V350H0Z" fill="#15364b"/>
+<g transform="translate(192 188) rotate(-14)">
+<use href="#mic" transform="translate(-22 -95) rotate(-34)"/><use href="#mic" transform="translate(22 -95) rotate(34)"/>
+<rect x="-76" y="-72" width="152" height="221" rx="18" fill="url(#tone)"/>
+<rect x="-84" y="-80" width="152" height="221" rx="18" fill="#15364b" stroke="#faf1da" stroke-width="4"/>
+<rect x="-68" y="-59" width="120" height="60" rx="4" fill="#faf1da"/>
+<path d="M-61 -29H43M-56 -33v8m6-14v20m6-30v40m6-36v32m6-25v18m6-16v14m6-12v10m6-15v20m6-32v44m6-38v32m6-29v26m6-35v44m6-29v14m6-12v10m6-8v6m6-10v14m6-10v6" stroke="#15364b" stroke-width="3"/>
+<circle cx="-8" cy="63" r="40" fill="#faf1da"/><circle cx="-8" cy="63" r="36" fill="#15364b"/><circle cx="-8" cy="63" r="25" fill="#e84b24"/><circle cx="-8" cy="63" r="21" fill="#15364b"/><circle cx="-8" cy="63" r="14" fill="#e84b24"/>
+<path d="M-66 14H-39M23 14H50M-66 119H50" stroke="#33647b" stroke-width="6"/>
+</g>
+<path d="M43 58q15 -4 23 7q7 -16 22 -17M318 71q9 1 14 8q10 -11 22 -8M466 88q12 -5 20 4q8 -14 23 -12" stroke="#15364b" fill="none" stroke-width="3"/>
+</svg>

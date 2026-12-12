@@ -1,0 +1,7 @@
+{{- /* Filename-based lookup keeps the vault sync independent of illustration work. */ -}}
+{{- $file := printf "art/%s.svg" .page.File.ContentBaseName -}}
+{{- $art := resources.Get $file | default (resources.Get "art/infinity.svg") -}}
+{{- with $art | fingerprint }}
+  <img class="essay-cover" src="{{ .RelPermalink }}" width="560" height="350" alt=""
+    {{ if $.priority }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async">
+{{- end -}}

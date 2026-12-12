@@ -1,0 +1,90 @@
+<svg viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg" width="560" height="350" role="img" aria-label="A vermilion belt traces an infinity loop around two ink-blue reels on a sheet of squared paper.">
+<defs>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" stroke="#245467" fill="none" opacity=".23"/></pattern>
+<pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#123550" opacity=".6"/></pattern>
+<g id="spool">
+<polygon points="90.00,0.00 99.95,3.14 99.45,10.45 89.12,12.53 88.63,15.63 97.89,20.45 96.13,27.56 85.60,27.81 84.57,30.78 92.85,37.14 89.88,43.84 79.47,42.25 77.94,45.00 84.99,52.70 80.90,58.78 70.92,55.41 68.94,57.85 74.55,66.65 69.47,71.93 60.22,66.88 57.85,68.94 61.84,78.59 55.92,82.90 47.69,76.32 45.00,77.94 47.26,88.13 40.67,91.35 33.71,83.45 30.78,84.57 31.23,95.00 24.19,97.03 18.71,88.03 15.63,88.63 14.26,98.98 6.98,99.76 3.14,89.95 0.00,90.00 -3.14,99.95 -10.45,99.45 -12.53,89.12 -15.63,88.63 -20.45,97.89 -27.56,96.13 -27.81,85.60 -30.78,84.57 -37.14,92.85 -43.84,89.88 -42.25,79.47 -45.00,77.94 -52.70,84.99 -58.78,80.90 -55.41,70.92 -57.85,68.94 -66.65,74.55 -71.93,69.47 -66.88,60.22 -68.94,57.85 -78.59,61.84 -82.90,55.92 -76.32,47.69 -77.94,45.00 -88.13,47.26 -91.35,40.67 -83.45,33.71 -84.57,30.78 -95.00,31.23 -97.03,24.19 -88.03,18.71 -88.63,15.63 -98.98,14.26 -99.76,6.98 -89.95,3.14 -90.00,0.00 -99.95,-3.14 -99.45,-10.45 -89.12,-12.53 -88.63,-15.63 -97.89,-20.45 -96.13,-27.56 -85.60,-27.81 -84.57,-30.78 -92.85,-37.14 -89.88,-43.84 -79.47,-42.25 -77.94,-45.00 -84.99,-52.70 -80.90,-58.78 -70.92,-55.41 -68.94,-57.85 -74.55,-66.65 -69.47,-71.93 -60.22,-66.88 -57.85,-68.94 -61.84,-78.59 -55.92,-82.90 -47.69,-76.32 -45.00,-77.94 -47.26,-88.13 -40.67,-91.35 -33.71,-83.45 -30.78,-84.57 -31.23,-95.00 -24.19,-97.03 -18.71,-88.03 -15.63,-88.63 -14.26,-98.98 -6.98,-99.76 -3.14,-89.95 -0.00,-90.00 3.14,-99.95 10.45,-99.45 12.53,-89.12 15.63,-88.63 20.45,-97.89 27.56,-96.13 27.81,-85.60 30.78,-84.57 37.14,-92.85 43.84,-89.88 42.25,-79.47 45.00,-77.94 52.70,-84.99 58.78,-80.90 55.41,-70.92 57.85,-68.94 66.65,-74.55 71.93,-69.47 66.88,-60.22 68.94,-57.85 78.59,-61.84 82.90,-55.92 76.32,-47.69 77.94,-45.00 88.13,-47.26 91.35,-40.67 83.45,-33.71 84.57,-30.78 95.00,-31.23 97.03,-24.19 88.03,-18.71 88.63,-15.63 98.98,-14.26 99.76,-6.98 89.95,-3.14" fill="#16374e"/>
+<circle r="89" fill="#123249" stroke="#aec6c6" stroke-width="2"/>
+<g fill="none" stroke="#b0d1d1" stroke-width=".55"><circle r="70"/><circle r="73"/><circle r="76"/><circle r="79"/><circle r="82"/><circle r="85"/><circle r="88"/></g>
+<circle r="68" fill="#26597a" stroke="#f6eeda" stroke-width="1.8"/>
+<g transform="rotate(0)"><path d="M-13 -31 Q0 -24 13 -31L28 -59 Q0 -72 -28 -59Z" fill="#f6eeda"/><circle cy="-78" r="3.1" fill="#f6eeda"/></g><g transform="rotate(60)"><path d="M-13 -31 Q0 -24 13 -31L28 -59 Q0 -72 -28 -59Z" fill="#f6eeda"/><circle cy="-78" r="3.1" fill="#f6eeda"/></g><g transform="rotate(120)"><path d="M-13 -31 Q0 -24 13 -31L28 -59 Q0 -72 -28 -59Z" fill="#f6eeda"/><circle cy="-78" r="3.1" fill="#f6eeda"/></g><g transform="rotate(180)"><path d="M-13 -31 Q0 -24 13 -31L28 -59 Q0 -72 -28 -59Z" fill="#f6eeda"/><circle cy="-78" r="3.1" fill="#f6eeda"/></g><g transform="rotate(240)"><path d="M-13 -31 Q0 -24 13 -31L28 -59 Q0 -72 -28 -59Z" fill="#f6eeda"/><circle cy="-78" r="3.1" fill="#f6eeda"/></g><g transform="rotate(300)"><path d="M-13 -31 Q0 -24 13 -31L28 -59 Q0 -72 -28 -59Z" fill="#f6eeda"/><circle cy="-78" r="3.1" fill="#f6eeda"/></g><circle r="25" fill="#102d45" stroke="#f6eeda" stroke-width="2"/>
+<circle r="15" fill="#ea5429"/><circle r="7" fill="#f6eeda"/>
+<path d="M-5 0h10" stroke="#16374e" stroke-width="2"/>
+</g>
+</defs>
+<path fill="#d7e1d7" d="M0 0H560V350H0z"/><path fill="url(#grid)" d="M0 0H560V350H0z"/>
+<path fill="url(#dot)" d="M0 67h110v240H0zM433 0h127v130H433z"/>
+<g stroke="#17384d" stroke-width="1.25" fill="none">
+<path d="M16 24h16m-8-8v16M528 24h16m-8-8v16M16 326h16m-8-8v16M528 326h16m-8-8v16"/>
+<path d="M0 282H63L125 220M0 273H58L120 211M560 86H504L441 149M560 96H511L439 168M362 0v42l32 32M353 0v45l26 26"/>
+<path stroke-dasharray="5 4" d="M0 175H560M145 0V350M415 0V350"/>
+<g id="dial" transform="translate(145 175)"><circle r="122"/>
+<path transform="rotate(0)" d="M 0 -104 v 11"/>
+<path transform="rotate(6)" d="M 0 -104 v 6"/>
+<path transform="rotate(12)" d="M 0 -104 v 6"/>
+<path transform="rotate(18)" d="M 0 -104 v 6"/>
+<path transform="rotate(24)" d="M 0 -104 v 6"/>
+<path transform="rotate(30)" d="M 0 -104 v 11"/>
+<path transform="rotate(36)" d="M 0 -104 v 6"/>
+<path transform="rotate(42)" d="M 0 -104 v 6"/>
+<path transform="rotate(48)" d="M 0 -104 v 6"/>
+<path transform="rotate(54)" d="M 0 -104 v 6"/>
+<path transform="rotate(60)" d="M 0 -104 v 11"/>
+<path transform="rotate(66)" d="M 0 -104 v 6"/>
+<path transform="rotate(72)" d="M 0 -104 v 6"/>
+<path transform="rotate(78)" d="M 0 -104 v 6"/>
+<path transform="rotate(84)" d="M 0 -104 v 6"/>
+<path transform="rotate(90)" d="M 0 -104 v 11"/>
+<path transform="rotate(96)" d="M 0 -104 v 6"/>
+<path transform="rotate(102)" d="M 0 -104 v 6"/>
+<path transform="rotate(108)" d="M 0 -104 v 6"/>
+<path transform="rotate(114)" d="M 0 -104 v 6"/>
+<path transform="rotate(120)" d="M 0 -104 v 11"/>
+<path transform="rotate(126)" d="M 0 -104 v 6"/>
+<path transform="rotate(132)" d="M 0 -104 v 6"/>
+<path transform="rotate(138)" d="M 0 -104 v 6"/>
+<path transform="rotate(144)" d="M 0 -104 v 6"/>
+<path transform="rotate(150)" d="M 0 -104 v 11"/>
+<path transform="rotate(156)" d="M 0 -104 v 6"/>
+<path transform="rotate(162)" d="M 0 -104 v 6"/>
+<path transform="rotate(168)" d="M 0 -104 v 6"/>
+<path transform="rotate(174)" d="M 0 -104 v 6"/>
+<path transform="rotate(180)" d="M 0 -104 v 11"/>
+<path transform="rotate(186)" d="M 0 -104 v 6"/>
+<path transform="rotate(192)" d="M 0 -104 v 6"/>
+<path transform="rotate(198)" d="M 0 -104 v 6"/>
+<path transform="rotate(204)" d="M 0 -104 v 6"/>
+<path transform="rotate(210)" d="M 0 -104 v 11"/>
+<path transform="rotate(216)" d="M 0 -104 v 6"/>
+<path transform="rotate(222)" d="M 0 -104 v 6"/>
+<path transform="rotate(228)" d="M 0 -104 v 6"/>
+<path transform="rotate(234)" d="M 0 -104 v 6"/>
+<path transform="rotate(240)" d="M 0 -104 v 11"/>
+<path transform="rotate(246)" d="M 0 -104 v 6"/>
+<path transform="rotate(252)" d="M 0 -104 v 6"/>
+<path transform="rotate(258)" d="M 0 -104 v 6"/>
+<path transform="rotate(264)" d="M 0 -104 v 6"/>
+<path transform="rotate(270)" d="M 0 -104 v 11"/>
+<path transform="rotate(276)" d="M 0 -104 v 6"/>
+<path transform="rotate(282)" d="M 0 -104 v 6"/>
+<path transform="rotate(288)" d="M 0 -104 v 6"/>
+<path transform="rotate(294)" d="M 0 -104 v 6"/>
+<path transform="rotate(300)" d="M 0 -104 v 11"/>
+<path transform="rotate(306)" d="M 0 -104 v 6"/>
+<path transform="rotate(312)" d="M 0 -104 v 6"/>
+<path transform="rotate(318)" d="M 0 -104 v 6"/>
+<path transform="rotate(324)" d="M 0 -104 v 6"/>
+<path transform="rotate(330)" d="M 0 -104 v 11"/>
+<path transform="rotate(336)" d="M 0 -104 v 6"/>
+<path transform="rotate(342)" d="M 0 -104 v 6"/>
+<path transform="rotate(348)" d="M 0 -104 v 6"/>
+<path transform="rotate(354)" d="M 0 -104 v 6"/></g>
+<use href="#dial" x="270"/>
+</g>
+<g transform="rotate(-11 280 175)">
+<circle fill="url(#dot)" cx="154" cy="184" r="113"/><circle fill="url(#dot)" cx="424" cy="184" r="113"/>
+<g transform="translate(145 175) rotate(14) scale(1.01)"><use href="#spool"/></g><g transform="translate(415 175) rotate(45) scale(1.01)"><use href="#spool"/></g>
+<path d="M231.4 110.2A108 108 0 1 0 231.4 239.8L328.6 110.2A108 108 0 1 1 328.6 239.8Z" fill="none" stroke="#e84b24" stroke-width="11" stroke-linejoin="round"/>
+<path d="M266.5 193L293.5 157" stroke="#d7e1d7" stroke-width="19"/><path d="M265 195L295 155" stroke="#e84b24" stroke-width="11"/></g>
+<g fill="#102d45" font-family="monospace" font-size="11" letter-spacing="1"><text x="45" y="28">FIG. 17</text><text x="494" y="330">93</text></g>
+<g fill="#e84b24"><circle cx="332" cy="305" r="7"/><circle cx="352" cy="305" r="7"/><circle cx="372" cy="305" r="7"/></g></svg>

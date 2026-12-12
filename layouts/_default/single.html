@@ -7,24 +7,27 @@
     {{ if $related }}<a href="#related-reading">Related reading ↓</a>{{ end }}
   </nav>
 {{ end }}
-<article class="article-shell">
+<article class="article-shell{{ if eq .Section "posts" }} article-shell--essay{{ end }}">
   <header class="article-header">
-    <p class="eyebrow">{{ if eq .Section "posts" }}{{ .Params.sectionLabel | default "Essay" }}{{ else }}About{{ end }}</p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Description }}
-    <p class="article-dek">{{ . }}</p>
-    {{ else }}
-      {{ with .Params.summary }}
+    <div class="article-heading">
+      <p class="eyebrow">{{ if eq .Section "posts" }}{{ .Params.sectionLabel | default "Essay" }}{{ else }}About{{ end }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}
       <p class="article-dek">{{ . }}</p>
+      {{ else }}
+        {{ with .Params.summary }}
+        <p class="article-dek">{{ . }}</p>
+        {{ end }}
       {{ end }}
-    {{ end }}
-    {{ if eq .Section "posts" }}
-    <div class="article-meta">
-      <span>{{ site.Params.author }}</span>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
-      <span>{{ .ReadingTime }} min read</span>
+      {{ if eq .Section "posts" }}
+      <div class="article-meta">
+        <span>{{ site.Params.author }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        <span>{{ .ReadingTime }} min read</span>
+      </div>
+      {{ end }}
     </div>
-    {{ end }}
+    {{ if eq .Section "posts" }}{{ partial "cover.html" (dict "page" . "priority" true) }}{{ end }}
   </header>
 
   <div class="article-content">

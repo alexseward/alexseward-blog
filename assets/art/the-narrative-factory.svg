@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#15364b"/></pattern>
+</defs>
+<path fill="#b1c3ba" d="M0 0H560V350H0z"/>
+
+<defs>
+<g id="bubble">
+<path d="M-40 0Q-40-25-15-25H18Q43-25 43 0Q43 25 18 25H-6L-27 41L-23 24Q-40 20-40 0Z" fill="currentColor"/>
+<path d="M-20-6H23M-20 3H23M-20 12H7" stroke="#faf1da" stroke-width="3"/></g>
+<g id="stack"><path fill="#15364b" d="M-17 0H17L28 157H-28Z"/><path d="M-19 28H19L21 54H-21ZM-23 82H23L25 109H-25Z" fill="#e84b24"/><path d="M-22 0H22V10H-22Z" fill="#faf1da"/></g>
+<g id="bay"><path d="M0 0L90-44V0Z" fill="#15364b"/><path d="M24-5L84-34V-5Z" fill="#faf1da"/><path d="M66-23V-4M47-15V-4" stroke="#15364b" stroke-width="4"/><path d="M13 14H79V62H13Z" fill="#b1c3ba"/><path d="M35 13V65M57 13V65M12 38H79" stroke="#15364b" stroke-width="5"/></g>
+</defs>
+<circle cx="228" cy="163" r="147" fill="#faf1da"/>
+<path d="M0 270v-134h60v85l65-28v36l81-55v52l246 5 64-60v30l44-23v138Z" fill="url(#dots)"/>
+<g transform="translate(0 0)">
+<use href="#stack" x="156" y="121"/><use href="#stack" x="223" y="161"/>
+<path d="M74 244H458V350H74Z" fill="#15364b"/>
+<use href="#bay" x="90" y="244"/><use href="#bay" x="181" y="244"/><use href="#bay" x="272" y="244"/><use href="#bay" x="363" y="244"/>
+<path d="M0 332H560V350H0Z" fill="#15364b"/>
+<path d="M74 326H458" stroke="#faf1da" stroke-width="3"/>
+<path d="M127 269H93V350H37V224H0M526 350V245H560" fill="none" stroke="#3f7181" stroke-width="16"/>
+</g>
+<g color="#e84b24">
+<use href="#bubble" x="171" y="75"/>
+<use href="#bubble" x="284" y="52"/>
+<use href="#bubble" x="391" y="56"/>
+</g>
+<g color="#15364b">
+<use href="#bubble" x="253" y="117"/>
+<use href="#bubble" x="357" y="125"/>
+<use href="#bubble" x="461" y="123"/>
+</g>
+<path d="M32 75H98M51 88H110M304 180H456M344 170H424M478 56H546" stroke="#15364b" stroke-width="2"/>
+<path d="M26 20V40M16 30H36M501 289V309M491 299H511" stroke-width="2" stroke="#15364b"/>
+
+</svg>
