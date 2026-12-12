@@ -1,0 +1,27 @@
+{{- /* Keep all article text out of the SVG. Only fixed motif names and numbers leave this partial. */ -}}
+{{- $seed := hash.FNV32a .File.ContentBaseName -}}
+{{- $fields := slice
+    (dict "text" .Title "weight" 12)
+    (dict "text" (or .Params.summary .Description "") "weight" 5)
+    (dict "text" (delimit (.Params.tags | default slice) " ") "weight" 3)
+    (dict "text" .Plain "weight" 1) -}}
+{{- $art := dict "seed" $seed -}}
+{{- range $kind, $choices := hugo.Data.cover_motifs -}}
+  {{- $best := 0 -}}
+  {{- $choice := cond (eq $kind "objects") "eclipse" "star" -}}
+  {{- range $choices -}}
+    {{- $pattern := printf "(?i)\\b(?:%s)\\b" .words -}}
+    {{- $score := 0 -}}
+    {{- range $fields -}}
+      {{- $hits := len (findRE $pattern .text 3) -}}
+      {{- $score = add $score (mul $hits .weight) -}}
+    {{- end -}}
+    {{- if gt $score $best -}}
+      {{- $choice = .name -}}
+      {{- $best = $score -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $art = merge $art (dict $kind $choice) -}}
+{{- end -}}
+{{- $path := printf "art/generated/%s.svg" .File.ContentBaseName -}}
+{{- return (resources.Get "illustration.svg.tmpl" | resources.ExecuteAsTemplate $path $art) -}}

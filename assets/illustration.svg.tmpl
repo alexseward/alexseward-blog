@@ -1,0 +1,107 @@
+{{- $paper := index (slice "#edce88" "#b9d3d0" "#efc3aa" "#d1d6ac" "#aec9d3" "#edd9aa") (mod (div .seed 17) 6) -}}
+{{- $angle := sub (mod (div .seed 107) 23) 11 -}}
+{{- $sun := add 92 (mod (div .seed 13) 110) -}}
+{{- $ink := "#15364b" -}}
+{{- $cream := "#faf1da" -}}
+{{- $red := "#e84b24" -}}
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="350" viewBox="0 0 560 350" fill="{{ $ink }}">
+  <defs>
+    <pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15"/></pattern>
+    <pattern id="rule" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path stroke="{{ $ink }}" stroke-width="2" d="M0 0V6"/></pattern>
+    <path id="glint" d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15Z"/>
+    <g id="{{ .symbols }}">
+      <circle r="67" fill="{{ $cream }}" stroke="{{ $ink }}" stroke-width="4"/>
+      {{- if eq .symbols "eye" }}
+      <path d="M-59 0Q0-78 59 0Q0 78-59 0Z"/>
+      <circle r="34" fill="{{ $red }}"/><circle r="20"/><circle cx="9" cy="-10" r="7" fill="{{ $cream }}"/>
+      {{- else if eq .symbols "signal" }}
+      <circle r="46" fill="{{ $red }}"/>
+      <path stroke="{{ $ink }}" stroke-width="6" d="M-56 0H56M-45-10V10M-36-19V19M-27-8V8M-18-32V32M-9-21V21M0-53V53M9-37V37M18-12V12M27-30V30M36-14V14M45-7V7"/>
+      {{- else if eq .symbols "network" }}
+      <path d="M-44-12L-5-47 41-22 29 34-25 41ZM-44-12L29 34-5-47-25 41 41-22Z" fill="none" stroke="{{ $ink }}" stroke-width="4"/>
+      <circle cx="-44" cy="-12" r="10"/><circle cx="41" cy="-22" r="10"/><circle cx="-25" cy="41" r="9"/>
+      <g fill="{{ $red }}"><circle cx="-5" cy="-47" r="11"/><circle cx="29" cy="34" r="13"/><circle r="16"/></g>
+      {{- else if eq .symbols "ball" }}
+      <path d="M0-25 24-8 15 21H-15L-24-8ZM0-67 22-61 0-49-22-61ZM-64-21-51-37-47-13-64-1ZM64-21 51-37 47-13 64-1ZM-39 53-43 34-19 44-19 62ZM39 53 43 34 19 44 19 62Z"/>
+      <path d="M0-50V-24M-48-14-22-7M48-14 22-7M-15 20-30 41M15 20 30 41" stroke="{{ $ink }}" stroke-width="4"/>
+      {{- else if eq .symbols "sun" }}
+      <circle cy="-8" r="39" fill="{{ $red }}"/>
+      <path d="M-65 5H65Q58 65 0 65T-65 5Z"/>
+      <path fill="{{ $cream }}" d="M-44 11H41L-20 17 34 21-30 29 18 34-10 41 3 33-48 30 8 21Z"/>
+      {{- else }}
+      <circle r="45" fill="{{ $red }}"/>
+      <path d="M-42-42 0-19 42-42 19 0 42 42 0 19-42 42-19 0Z"/>
+      <use href="#glint" transform="scale(4)" fill="{{ $cream }}"/>
+      {{- end }}
+    </g>
+  </defs>
+  <rect width="560" height="350" fill="{{ $paper }}"/>
+  <g transform="{{ if modBool .seed 2 }}translate(560 0) scale(-1 1){{ else }}translate(0 0){{ end }}">
+    <circle cx="{{ $sun }}" cy="151" r="119" fill="{{ $red }}"/>
+    <circle cx="417" cy="199" r="128" fill="url(#tone)"/>
+    <path d="M0 217H560V263H0Z" fill="{{ $cream }}"/>
+    <path d="M0 268H560V302H0Z" fill="url(#rule)"/>
+    <path stroke="{{ $ink }}" fill="none" stroke-width="2" d="M0 217H560M0 227H560M0 252H560M0 263H560M0 308H560"/>
+    <use href="#glint" x="64" y="90"/><use href="#glint" x="486" y="65"/>
+    <use href="#glint" transform="translate(458 45) scale(.55)"/>
+  </g>
+  <g id="{{ .objects }}" transform="translate(280 175) rotate({{ $angle }})">
+    {{- if eq .objects "record" }}
+    <circle cx="12" cy="9" r="145" fill="url(#tone)"/>
+    <circle r="144"/><path fill="#326078" d="M0 0-123-69A141 141 0 0 1-55-130ZM0 0 123 69A141 141 0 0 1 55 130Z"/>
+    <g fill="none" stroke="{{ $cream }}" opacity=".65">
+      {{ range seq 83 6 137 }}<circle r="{{ . }}"/>{{ end }}
+    </g>
+    <circle r="76" fill="{{ $red }}"/>
+    <use href="#{{ .symbols }}"/>
+    {{- else if eq .objects "computer" }}
+    <path d="M-126 123H126V139H-126ZM-92 104H92V127H-92Z"/>
+    <rect x="-151" y="-116" width="312" height="228" rx="24"/>
+    <rect x="-158" y="-122" width="310" height="225" rx="22" fill="{{ $cream }}" stroke="{{ $ink }}" stroke-width="5"/>
+    <rect x="-144" y="-107" width="282" height="173" rx="23"/>
+    <rect x="-132" y="-95" width="258" height="149" rx="32" fill="#387086"/>
+    <path stroke="{{ $ink }}" stroke-width="7" d="M-136 84H-70M43 84H111"/>
+    <circle cx="128" cy="84" r="7" fill="{{ $red }}"/>
+    <use href="#{{ .symbols }}" transform="translate(-3 -21)"/>
+    {{- else if eq .objects "camera" }}
+    <path d="M-158-77H-80L-57-116H57L80-77H158V110H-158Z" stroke="{{ $ink }}" stroke-width="12" stroke-linejoin="round"/>
+    <path fill="{{ $cream }}" d="M-158-75H-76L-54-110H54L76-75H158V-35H-158ZM-158 86H158V105H-158Z"/>
+    <path d="M-140-97H-99V-78H-140ZM-20-100H20V-83H-20ZM94-67H148V-43H94Z"/>
+    <circle cx="-119" cy="-53" r="11" fill="{{ $red }}"/>
+    <path fill="#356278" d="M-158-33H158V83H-158Z"/><path fill="url(#tone)" d="M-158-33H158V83H-158Z"/>
+    <g transform="translate(0 7)"><circle r="101"/><circle r="91" fill="#326078" stroke="{{ $cream }}" stroke-width="3"/><circle r="79"/>
+      <use href="#{{ .symbols }}"/>
+    </g>
+    {{- else if eq .objects "ticket" }}
+    <path id="stub" d="M-194-101H194V-29A29 29 0 0 0 194 29V101H-194V29A29 29 0 0 0-194-29Z" fill="{{ $cream }}" stroke="{{ $ink }}" stroke-width="7"/>
+    <path d="M-139-99V99M89-99V99" stroke="{{ $ink }}" stroke-width="4" stroke-dasharray="7 5"/>
+    <path fill="{{ $red }}" d="M-128-89H78V89H-128Z"/>
+    <path d="M-120-80H70V80H-120Z" fill="url(#tone)"/>
+    <path stroke="{{ $ink }}" fill="none" stroke-width="54" stroke-dasharray="4 4 3 2 9 5 3 3 2 5" d="M138-83V83"/>
+    <use href="#{{ .symbols }}" x="-25"/>
+    {{- else if eq .objects "notebook" }}
+    <rect x="-111" y="-133" width="226" height="278" rx="9"/>
+    <rect x="-115" y="-144" width="224" height="276" rx="9" fill="{{ $cream }}" stroke="{{ $ink }}" stroke-width="6"/>
+    <rect x="-115" y="-144" width="224" height="265" rx="9" fill="#356278" stroke="{{ $ink }}" stroke-width="5"/>
+    <path d="M-113-141H-82V116H-113Z"/>
+    <path fill="{{ $red }}" d="M39 123H69V158L54 146 39 158Z"/>
+    <path stroke="{{ $cream }}" stroke-width="5" d="M-56 85H82M-44 97H70"/>
+    <use href="#{{ .symbols }}" x="12" y="-15"/>
+    {{- else if eq .objects "watch" }}
+    <path d="M-36-147H36V-122H-36ZM-14-125H14V-93H-14ZM-116-76-87-105-64-82-93-53Z"/>
+    <g transform="translate(0 15)"><circle r="128"/><circle r="117" fill="{{ $cream }}"/>
+      <circle r="101" fill="none" stroke="{{ $ink }}" stroke-width="19" stroke-dasharray="4 6.577"/>
+      <path fill="{{ $red }}" d="M-4 0 0-115 4 0Z" transform="rotate(48)"/>
+      <use href="#{{ .symbols }}"/>
+    </g>
+    {{- else }}
+    <circle r="129" stroke="{{ $cream }}" stroke-width="4"/>
+    <circle r="106" fill="#356278"/><circle r="98" fill="url(#rule)"/>
+    <ellipse rx="212" ry="61" transform="rotate(-20)" stroke="{{ $cream }}" stroke-width="10" fill="none"/>
+    <ellipse rx="212" ry="61" transform="rotate(-20)" stroke="{{ $ink }}" stroke-width="3" fill="none"/>
+    <circle r="79"/><use href="#{{ .symbols }}"/>
+    <circle cx="170" cy="-91" r="18" fill="{{ $red }}" stroke="{{ $ink }}" stroke-width="4"/>
+    <circle cx="-94" cy="91" r="12" fill="{{ $cream }}" stroke="{{ $ink }}" stroke-width="4"/>
+    {{- end }}
+  </g>
+</svg>

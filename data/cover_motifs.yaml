@@ -1,0 +1,27 @@
+# Whole-word expressions, scored against the title, summary, tags and article.
+objects:
+  - name: record
+    words: 'music|vinyl|songs?|record(s|ing)?|sound|albums?|gigs?|concerts?|bands?|dj|listening|audio|radio|playlists?|headphones'
+  - name: camera
+    words: 'photograph(y|s)?|pictures?|images?|photos?|cameras?|films?|movies?|cinema|videos?|clips?|stream(s|ers?|ing)?|lenses|lens|television'
+  - name: computer
+    words: 'ai|software|tools?|coding|code|programming|apps?|robots?|machines?|computers?|models?|automation|technology|data|digital|internet|online|web|networks?|algorithms?|social media|screens?'
+  - name: ticket
+    words: 'football|sports?|matches|match|stadiums?|crowds?|tickets?|fans?|teams?|audience|events?|festivals?|trains?|railways?|travel|flights?'
+  - name: notebook
+    words: 'notebooks?|books?|writing|letters?|essays?|notes?|reading|stories|story|ideas?|learning|knowledge|memory|thinking|brain|school|education|diary|journals?|words?|paper|pens?'
+  - name: watch
+    words: 'time|clocks?|watches|stopwatch|watch|hours?|minutes?|days?|work|jobs?|career|productivity|races?|running|pace|ageing|waiting|speed|slow|years?|deadlines?|calendars?'
+symbols:
+  - name: eye
+    words: 'watch(ing)?|attention|images?|vision|looking|seeing|views?|social|privacy|identity|people|public|advertising|observation|audience|belief|truth|trust'
+  - name: signal
+    words: 'radio|music|sound|voices?|speech|noise|listening|hearing|silence|songs?|recording|communication|podcasts?|waves?|signals?|audio'
+  - name: network
+    words: 'ai|networks?|connections?|community|knowledge|systems?|links?|friends?|internet|intelligence|data|software|technology|society|machines?|tools?|code'
+  - name: ball
+    words: 'football|soccer|matches|stadiums?|goals?|penalties|strikers?|goalkeepers?|pitch|anfield|league'
+  - name: sun
+    words: 'nature|outdoors|sea|travel|journeys?|walk(ing|s)?|summer|morning|coast|sk(y|ies)|world|memories|home|holidays?|landscape|places?|leaving|distance'
+  - name: star
+    words: 'ideas?|imagination|inspiration|discovery|dreams?|creative|creativity|making|building|art|light|science|space|future|inventions?|hobbies|hobby|curiosity|magic'
