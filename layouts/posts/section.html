@@ -1,0 +1,60 @@
+{{ define "main" }}
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $groups := $posts.GroupByDate "2006" "desc" }}
+{{ $topics := slice }}
+{{ $index := dict }}
+{{ range $posts }}
+  {{ $topics = union $topics (.Params.tags | default slice) }}
+  {{ $index = merge $index (dict .RelPermalink (dict "text" (printf "%s %s %s" .Title (.Params.summary | default "") (.Plain | htmlUnescape)) "tags" (.Params.tags | default slice))) }}
+{{ end }}
+<section class="archive" aria-labelledby="archive-title">
+  <header class="archive-heading">
+    <h1 id="archive-title">{{ .Title }}</h1>
+    {{ if gt (len $groups) 1 }}
+      <span>{{ (index (last 1 $groups) 0).Key }} – {{ (index $groups 0).Key }}</span>
+    {{ end }}
+  </header>
+  <div class="archive-filters" role="search" aria-label="Filter essays" hidden>
+    <label class="archive-search">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/>
+      </svg>
+      <input type="search" id="essay-search" aria-label="Search titles and essays" placeholder="Search titles and essays" autocomplete="off">
+    </label>
+    <select id="essay-topic" aria-label="Filter by topic">
+      <option value="">All topics</option>
+      {{ range sort $topics }}
+        <option value="{{ . }}">{{ replaceRE "\\bAi\\b" "AI" (. | humanize | title) }}</option>
+      {{ end }}
+    </select>
+    <select id="essay-year" aria-label="Filter by year">
+      <option value="">All years</option>
+      {{ range $groups }}<option>{{ .Key }}</option>{{ end }}
+    </select>
+  </div>
+  <div class="archive-status">
+    <span role="status" id="essay-count">{{ len $posts }} essays</span>
+    <button type="button" id="essay-clear" disabled>Clear filters</button>
+  </div>
+  <p id="no-essays" hidden>No matching essays. Try a different word or clear the filters.</p>
+  {{ range $groups }}
+    <section class="archive-group" data-year="{{ .Key }}">
+      <h2>{{ .Key }}</h2>
+      <div>
+        {{ range .Pages }}
+          <a class="archive-entry" href="{{ .RelPermalink }}">
+            <span class="archive-title">{{ .Title }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>
+            <span class="archive-duration">{{ .ReadingTime }} min</span>
+            <span class="reading-arrow" aria-hidden="true">→</span>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  <a class="archive-top" href="#main-content">Back to top ↑</a>
+</section>
+<script id="essay-index" type="application/json">{{ $index | jsonify | safeJS }}</script>
+{{ $js := resources.Get "js/archive.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

@@ -1,24 +1,38 @@
 {{- $current := . -}}
-{{- $tags := .Params.tags -}}
-{{- if $tags -}}
-  {{- $posts := where site.RegularPages "Section" "posts" -}}
-  {{- $related := slice -}}
-  {{- range $posts -}}
-    {{- if ne .Permalink $current.Permalink -}}
-      {{- $shared := intersect $tags (.Params.tags | default slice) -}}
-      {{- if gt (len $shared) 0 -}}
-        {{- $related = $related | append . -}}
-      {{- end -}}
+{{- $links := slice -}}
+{{- with index hugo.Data.reading .File.ContentBaseName -}}
+  {{- range . -}}
+    {{- $item := . -}}
+    {{- with site.GetPage (printf "/posts/%s" .post) -}}
+      {{- $links = $links | append (dict "page" . "reason" $item.reason) -}}
+    {{- else -}}
+      {{- warnf "Missing related essay %q on %s" $item.post $current.RelPermalink -}}
     {{- end -}}
   {{- end -}}
-  {{- if gt (len $related) 0 -}}
-  <section class="related-posts">
-    <h2 class="eyebrow">Related reading</h2>
-    <div class="story-grid story-grid--related">
-      {{- range first 3 ($related.ByDate.Reverse) }}
-      {{ partial "post-card.html" (dict "page" . "compact" true) }}
-      {{- end }}
-    </div>
-  </section>
+{{- end -}}
+{{- if not $links -}}
+  {{- $tags := .Params.tags | default slice -}}
+  {{- range (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+    {{- if and (ne .RelPermalink $current.RelPermalink) (intersect $tags (.Params.tags | default slice)) -}}
+      {{- $links = $links | append (dict "page" .) -}}
+      {{- if eq (len $links) 3 }}{{ break }}{{ end -}}
+    {{- end -}}
   {{- end -}}
+{{- end -}}
+{{- if $links }}
+<section class="reading-list" aria-labelledby="related-reading">
+  <h2 id="related-reading" tabindex="-1">Related reading <span aria-hidden="true">∞</span></h2>
+  {{ range $links }}
+    {{ $page := .page }}
+    <a class="reading-link" href="{{ $page.RelPermalink }}">
+      <div class="reading-meta">
+        <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "2 January 2006" }}</time>
+        <span>{{ $page.ReadingTime }} min read</span>
+        <span class="reading-arrow" aria-hidden="true">→</span>
+      </div>
+      <h3>{{ $page.Title }}</h3>
+      <p>{{ .reason | default $page.Params.summary | default ($page.Summary | plainify | truncate 180) }}</p>
+    </a>
+  {{ end }}
+</section>
 {{- end -}}

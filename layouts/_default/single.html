@@ -1,4 +1,12 @@
 {{ define "main" }}
+{{ $related := "" }}
+{{ if eq .Section "posts" }}
+  {{ $related = partial "related-posts.html" . }}
+  <nav class="reading-jump" aria-label="Reading shortcuts">
+    <a href="{{ .CurrentSection.RelPermalink }}#resume">← Back to posts</a>
+    {{ if $related }}<a href="#related-reading">Related reading ↓</a>{{ end }}
+  </nav>
+{{ end }}
 <article class="article-shell">
   <header class="article-header">
     <p class="eyebrow">{{ if eq .Section "posts" }}{{ .Params.sectionLabel | default "Essay" }}{{ else }}About{{ end }}</p>
@@ -22,6 +30,8 @@
   <div class="article-content">
     {{ .Content }}
   </div>
+
+  {{ $related }}
 
   {{ with .Params.tags }}
   <footer class="article-footer">
@@ -63,7 +73,4 @@
   {{ end }}
 </article>
 
-{{ if eq .Section "posts" }}
-{{ partial "related-posts.html" . }}
-{{ end }}
 {{ end }}
